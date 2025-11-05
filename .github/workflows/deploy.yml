@@ -1,0 +1,26 @@
+name: AWS Deployment Simulation
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install Dependencies
+        run: npm install
+      - name: Build Application
+        run: npm run build
+      - name: Deploy to AWS EC2 (Simulated)
+        run: echo "Simulating deployment to EC2 instances via AWS CLI..."
+      - name: Configure Load Balancer (Simulated)
+        run: echo "Setting up Application Load Balancer (ALB) for traffic routing..."
+      - name: Done
+        run: echo "✅ Application deployed successfully via ALB"
